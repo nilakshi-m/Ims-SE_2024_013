@@ -12,6 +12,6 @@ public class DVD extends LibraryItem {
 
     @Override
     public double calculateLateFee(int daysLate) {
-        return daysLate * 25.0; // DVDs cost more per day late
+        return daysLate * 25.0;
     }
 }
