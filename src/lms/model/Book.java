@@ -1,6 +1,5 @@
 package lms.model;
 
-
 public class Book extends LibraryItem implements Reservable {
     private String author;
     private Member reservedBy;
@@ -21,9 +20,6 @@ public class Book extends LibraryItem implements Reservable {
     public double calculateLateFee(int daysLate) {
         return daysLate * 10.0;
     }
-
-
-
     @Override
     public void reserve(Member member) {
         if (reservedBy != null) {
