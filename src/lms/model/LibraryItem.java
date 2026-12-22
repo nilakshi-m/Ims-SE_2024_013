@@ -38,7 +38,6 @@ public abstract class LibraryItem implements Loanable {
         isBorrowed = true;
         borrower = member;
         member.incrementBorrowedCount();
-        System.out.println(title + " loaned to " + member.getName());
     }
 
     @Override
@@ -46,10 +45,9 @@ public abstract class LibraryItem implements Loanable {
         if (!isBorrowed) {
             throw new ItemNotAvailableException(title + " is not on loan.");
         }
-        borrower.decrementBorrowedCount();   // free the member's slot
+        borrower.decrementBorrowedCount();
         borrower = null;
         isBorrowed = false;
-        System.out.println(title + " returned.");
     }
 
     public Member getBorrower() { return borrower; }
