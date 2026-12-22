@@ -17,6 +17,8 @@ public class Library {
     private final List<LibraryItem> items = new ArrayList<>();
     private final List<Member> members = new ArrayList<>();
 
+    // ---- from Week 3 (unchanged) ----
+
     public void addItem(LibraryItem item) {
         items.add(item);
         System.out.println("Added via addItem(LibraryItem): " + item.getTitle());
@@ -41,10 +43,20 @@ public class Library {
         }
     }
 
+    // ---- NEW in Week 4 ----
+
+    /**
+     * The parameter type is the INTERFACE Loanable, not LibraryItem.
+     * This method would work for anything that promises to be loanable,
+     * even a class that is not a LibraryItem at all.
+     */
     public void lend(Loanable thing, Member member) throws ItemNotAvailableException {
         thing.loan(member);
     }
 
+    // ---- NEW in Week 5 ----
+
+    /** Looks a member up by id. Throws the UNCHECKED MemberNotFoundException. */
     public Member findMember(String memberId) {
         for (Member m : members) {
             if (m.getMemberId().equals(memberId)) return m;
@@ -52,6 +64,7 @@ public class Library {
         throw new MemberNotFoundException(memberId);
     }
 
+    /** Looks an item up by id. Throws the CHECKED ItemNotAvailableException. */
     public LibraryItem findItem(String itemId) throws ItemNotAvailableException {
         for (LibraryItem i : items) {
             if (i.getId().equals(itemId)) return i;
@@ -59,6 +72,7 @@ public class Library {
         throw new ItemNotAvailableException("No item with id '" + itemId + "'");
     }
 
+    /** The one-stop "borrow" operation the GUI will call later. */
     public void borrowItem(String itemId, String memberId) throws ItemNotAvailableException {
         Member member = findMember(memberId);
         LibraryItem item = findItem(itemId);
@@ -68,6 +82,11 @@ public class Library {
     public void returnItem(String itemId) throws ItemNotAvailableException {
         findItem(itemId).returnItem();
     }
+
+    /**
+     * Only some items are Reservable. Checking for the INTERFACE (not for
+     * Book) means a future Reservable class works here with no changes.
+     */
     public void reserveIfPossible(LibraryItem item, Member member) {
         if (item instanceof Reservable r) {
             r.reserve(member);
@@ -75,6 +94,8 @@ public class Library {
             System.out.println(item.getTitle() + " cannot be reserved.");
         }
     }
+
+    /** Prints members ranked by activity, using Member's compareTo(). */
     public void printMembersByActivity() {
         List<Member> sorted = new ArrayList<>(members);
         Collections.sort(sorted);

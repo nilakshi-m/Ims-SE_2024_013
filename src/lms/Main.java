@@ -5,7 +5,6 @@ import lms.exception.MemberNotFoundException;
 import lms.model.*;
 import lms.service.Library;
 
-
 public class Main {
     public static void main(String[] args) {
         Library library = new Library();
@@ -57,13 +56,12 @@ public class Main {
             System.out.println("Unexpected: " + e.getMessage());
         }
     }
-
     private static void attempt(Library library, String itemId, String memberId) {
         try {
             library.borrowItem(itemId, memberId);
-        } catch (ItemNotAvailableException e) {          // checked
+        } catch (ItemNotAvailableException e) {
             System.out.println("Cannot borrow: " + e.getMessage());
-        } catch (MemberNotFoundException e) {            // unchecked
+        } catch (MemberNotFoundException e) {
             System.out.println("Unknown member: " + e.getMemberId());
         } finally {
             System.out.println("   (attempt finished: item " + itemId + ", member " + memberId + ")");
