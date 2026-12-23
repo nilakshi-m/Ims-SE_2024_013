@@ -26,6 +26,7 @@ public abstract class LibraryItem implements Loanable {
         if (title == null || title.isBlank()) throw new IllegalArgumentException("Title cannot be blank");
         this.title = title;
     }
+
     @Override
     public void loan(Member member) throws ItemNotAvailableException {
         if (isBorrowed) {
@@ -51,7 +52,6 @@ public abstract class LibraryItem implements Loanable {
     }
 
     public Member getBorrower() { return borrower; }
-
     public abstract double calculateLateFee(int daysLate);
 
     @Override

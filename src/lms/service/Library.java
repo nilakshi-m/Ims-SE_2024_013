@@ -29,6 +29,7 @@ public class Library {
     }
 
     public void addMember(Member member) { members.add(member); }
+
     public boolean hasItem(String itemId) {
         return items.exists(itemId);
     }
@@ -40,12 +41,15 @@ public class Library {
         }
     }
 
+
     public void lend(Loanable thing, Member member) throws ItemNotAvailableException {
         thing.loan(member);
     }
+
     public Member findMember(String memberId) {
         return members.findById(memberId).orElseThrow(() -> new MemberNotFoundException(memberId));
     }
+
     public LibraryItem findItem(String itemId) throws ItemNotAvailableException {
         Optional<LibraryItem> found = items.findById(itemId);
         if (found.isEmpty()) throw new ItemNotAvailableException("No item with id '" + itemId + "'");
@@ -68,7 +72,6 @@ public class Library {
             System.out.println(item.getTitle() + " cannot be reserved.");
         }
     }
-
     public void printMembersByActivity() {
         List<Member> sorted = members.findAll();
         Collections.sort(sorted);
