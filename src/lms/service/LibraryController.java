@@ -20,6 +20,7 @@ public class LibraryController {
         this.memberDAO = memberDAO;
         this.loanDAO = loanDAO;
     }
+
     public void loadFromDatabase() {
         for (LibraryItem item : itemDAO.findAll()) library.addItem(item);
         for (Member m : memberDAO.findAll()) library.addMember(m);
@@ -31,7 +32,7 @@ public class LibraryController {
             }
         }
     }
-    public void addItem(String type, String id, String title, String detail) {
+    public synchronized void addItem(String type, String id, String title, String detail) {
         if (library.hasItem(id)) {
             throw new IllegalArgumentException("An item with id '" + id + "' already exists");
         }
@@ -45,7 +46,7 @@ public class LibraryController {
         library.addItem(item);
     }
 
-    public void addMember(String type, String id, String name) {
+    public synchronized void addMember(String type, String id, String name) {
         if (library.getMembers().stream().anyMatch(m -> m.getMemberId().equals(id))) {
             throw new IllegalArgumentException("A member with id '" + id + "' already exists");
         }
@@ -54,7 +55,7 @@ public class LibraryController {
         library.addMember(member);
     }
 
-    public void borrow(String itemId, String memberId) throws ItemNotAvailableException {
+    public synchronized void borrow(String itemId, String memberId) throws ItemNotAvailableException {
         library.borrowItem(itemId, memberId);          // rules first
         try {
             loanDAO.recordLoan(itemId, memberId);      // then persist
@@ -64,10 +65,14 @@ public class LibraryController {
         }
     }
 
-    public void giveBack(String itemId) throws ItemNotAvailableException {
+    public synchronized void giveBack(String itemId) throws ItemNotAvailableException {
         library.returnItem(itemId);
         loanDAO.recordReturn(itemId);
     }
+
+    public int countOverdue() { return loanDAO.countOverdue(loanDays()); }
+
+    public static int loanDays() { return Integer.getInteger("lms.loan.days", 14); }
 
     public List<String[]> loanHistory() { return loanDAO.history(); }
 
@@ -76,7 +81,6 @@ public class LibraryController {
     public List<LibraryItem> search(String text) {
         return (text == null || text.isBlank()) ? library.getItems() : library.search(text);
     }
-
     public String loanReport() {
         var counts = library.loansPerMember();
         if (counts.isEmpty()) return "No items are currently on loan.";

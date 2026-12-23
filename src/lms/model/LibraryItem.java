@@ -46,7 +46,7 @@ public abstract class LibraryItem implements Loanable {
         if (!isBorrowed) {
             throw new ItemNotAvailableException(title + " is not on loan.");
         }
-        borrower.decrementBorrowedCount();   // free the member's slot
+        borrower.decrementBorrowedCount();
         borrower = null;
         isBorrowed = false;
     }

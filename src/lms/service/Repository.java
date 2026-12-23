@@ -20,7 +20,6 @@ public class Repository<T> {
         }
         store.put(id, entity);
     }
-
     public Optional<T> findById(String id) {
         return Optional.ofNullable(store.get(id));
     }

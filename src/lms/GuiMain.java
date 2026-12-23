@@ -9,15 +9,15 @@ import lms.ui.MainFrame;
 import javax.swing.*;
 public class GuiMain {
     public static void main(String[] args) {
-        Database.init();                                  // create tables if needed
+        Database.init();
 
         ItemDAO itemDAO = new ItemDAO();
         MemberDAO memberDAO = new MemberDAO();
         LoanDAO loanDAO = new LoanDAO();
-        seedIfEmpty(itemDAO, memberDAO);                  // first run only
+        seedIfEmpty(itemDAO, memberDAO);
 
-        Library library = new Library();                  // MODEL
-        LibraryController controller =                    // CONTROLLER
+        Library library = new Library();
+        LibraryController controller =
                 new LibraryController(library, itemDAO, memberDAO, loanDAO);
         controller.loadFromDatabase();
 
